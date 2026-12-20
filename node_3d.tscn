@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://b6ln5cb24io0w"]
+
+[ext_resource type="Script" uid="uid://dvtcp4p17242j" path="res://Scripts/VehicleBody.gd" id="1_a202f"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_a202f"]
+sky_material = SubResource("ProceduralSkyMaterial_a202f")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_a202f")
+
+[sub_resource type="BoxMesh" id="BoxMesh_8xold"]
+size = Vector3(2, 0.5, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_obyia"]
+size = Vector3(1.7, 0.637, 2.019)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obyia"]
+size = Vector3(2, 0.5, 4)
+
+[node name="Node3D" type="Node3D" unique_id=2132483282]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1404383292]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0.0030355453, 0.0068399906, -0.0011956692)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1790494835]
+environment = SubResource("Environment_a0tk4")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=924858053 node_paths=PackedStringArray("wheels")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.208928, 0)
+script = ExtResource("1_a202f")
+wheels = [NodePath("wheel fl"), NodePath("wheel bl"), NodePath("wheel fr"), NodePath("wheel br")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=24591049]
+mesh = SubResource("BoxMesh_8xold")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="RigidBody3D" unique_id=57265639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35353255, 0.32147563)
+mesh = SubResource("BoxMesh_obyia")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1355579483]
+shape = SubResource("BoxShape3D_obyia")
+
+[node name="wheel fl" type="RayCast3D" parent="RigidBody3D" unique_id=1828291134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0885785, 0, -1.5045397)
+
+[node name="wheel bl" type="RayCast3D" parent="RigidBody3D" unique_id=1674720077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0885785, 0, 1.1253469)
+
+[node name="wheel fr" type="RayCast3D" parent="RigidBody3D" unique_id=862011498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0515013, 0, -1.5045397)
+
+[node name="wheel br" type="RayCast3D" parent="RigidBody3D" unique_id=1001778570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0515013, 0, 1.1253469)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1910533736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5030355, 0.0068399906, -4.001196)
+use_collision = true
+size = Vector3(20, 1, 27)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=388677704]
+transform = Transform3D(0.5150381, 0.52477276, -0.6777532, 0, 0.7906895, 0.6122174, 0.8571673, -0.31531528, 0.4072352, -6.802916, 6.154686, 4.088233)
