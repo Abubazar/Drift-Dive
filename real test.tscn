@@ -353,5 +353,11 @@ material_override = SubResource("StandardMaterial3D_ffulq")
 use_collision = true
 size = Vector3(68.70764, 1, 57.486298)
 
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=993482499]
+transform = Transform3D(0.9358644, -0.35236046, 0, 0.35236046, 0.9358644, 0, 0, 0, 1, 16.295181, 0, 10.650398)
+material_override = SubResource("StandardMaterial3D_ffulq")
+use_collision = true
+size = Vector3(26.459778, 1, 15.333847)
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=409469015]
 transform = Transform3D(-0.19080979, 0.6043503, -0.7735324, 0, 0.7880105, 0.61566186, 0.98162705, 0.11747431, -0.1503601, -4.5553727, 5.447986, -0.5110011)

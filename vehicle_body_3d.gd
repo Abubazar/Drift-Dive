@@ -1,7 +1,7 @@
 extends VehicleBody3D
 
-const MAX_RPM = 450
-const MAX_TORQUE = 300
+const MAX_RPM = 1850
+const MAX_TORQUE = 780
 const TURN_AMOUNT = 0.3
 const TURN_SPEED = 2.5
 
@@ -10,8 +10,8 @@ const TURN_SPEED = 2.5
 func _physics_process(delta: float) -> void:
 	#cam_arm.position = position
 
-	var direction = Input.get_action_strength("forward") - Input.get_action_strength("back")
-	var steering_direction = Input.get_action_strength("left") - Input.get_action_strength("right")
+	var direction = Input.get_action_strength("ui_up") - Input.get_action_strength("ui_down")
+	var steering_direction = Input.get_action_strength("ui_left") - Input.get_action_strength("ui_right")
 
 	var rpm_left = abs($"wheel-back-left".get_rpm())
 	var rpm_right = abs($"wheel-back-right".get_rpm())
