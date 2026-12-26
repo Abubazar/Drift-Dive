@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dewrodr1yooec"]
+
+[ext_resource type="Script" uid="uid://cur5518d121up" path="res://Scripts/power_up.gd" id="1_p3i06"]
+[ext_resource type="Shader" uid="uid://bkisvwdjswt6l" path="res://Scripts/Shaders/plane_glow.gdshader" id="2_6otjv"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8xold"]
+radius = 0.8906377
+
+[sub_resource type="SphereMesh" id="SphereMesh_8xold"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_obyia"]
+render_priority = 0
+shader = ExtResource("2_6otjv")
+shader_parameter/width = 0.038000001805
+shader_parameter/outline_color = Color(1, 0.75, 0.2, 1)
+shader_parameter/intensity = 1.894000089965
+shader_parameter/pulse_speed = 2.5
+shader_parameter/pulse_amount = 0.10000000475
+shader_parameter/pulse_offset = 0.0
+shader_parameter/shine_speed = 0.7
+shader_parameter/object_height = 1.5
+shader_parameter/shine_color = Color(1, 1, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8xold"]
+next_pass = SubResource("ShaderMaterial_obyia")
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.27058825, 0.92156863, 0.88235295, 0.4862745)
+emission_enabled = true
+emission = Color(0.09785595, 0.48580366, 0.46364838, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p3i06"]
+render_priority = 0
+shader = ExtResource("2_6otjv")
+shader_parameter/width = 0.04
+shader_parameter/outline_color = Color(1, 0.75, 0.2, 1)
+shader_parameter/intensity = 2.5
+shader_parameter/pulse_speed = 2.5
+shader_parameter/pulse_amount = 0.35
+shader_parameter/pulse_offset = 0.0
+shader_parameter/shine_speed = 0.7
+shader_parameter/object_height = 1.5
+shader_parameter/shine_color = Color(1, 1, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ik584"]
+next_pass = SubResource("ShaderMaterial_p3i06")
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.5254902)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8xold"]
+material = SubResource("StandardMaterial3D_ik584")
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_obyia"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 1, Vector2(1, 0), -1.0, 0.0, 1, 0]
+point_count = 2
+
+[node name="power_up" type="Area3D" unique_id=688188812]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_p3i06")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1648099146]
+shape = SubResource("SphereShape3D_8xold")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=2120863285]
+mesh = SubResource("SphereMesh_8xold")
+surface_material_override/0 = SubResource("StandardMaterial3D_8xold")
+
+[node name="Label3D" type="Label3D" parent="CollisionShape3D" unique_id=540992878]
+billboard = 1
+outline_render_priority = 1
+modulate = Color(0.5132329, 0.5132329, 0.5132329, 1)
+outline_modulate = Color(0.5489626, 0.5489626, 0.54896253, 1)
+text = "?"
+font_size = 200
+outline_size = 7
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1294663641]
+emitting = false
+amount = 40
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.49
+mesh = SubResource("BoxMesh_8xold")
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+angular_velocity_min = 100.0
+angular_velocity_max = 100.0
+radial_accel_min = 40.0
+radial_accel_max = 40.0
+scale_amount_curve = SubResource("Curve_obyia")
+
+[connection signal="finished" from="CPUParticles3D" to="." method="_on_cpu_particles_3d_finished"]

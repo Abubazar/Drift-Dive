@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://ckkwb2lok1mjg"]
+
+[ext_resource type="Script" uid="uid://drydnnw8gutls" path="res://Scripts/explosion.gd" id="1_aayv4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yh5mj"]
+albedo_color = Color(1, 0.26666668, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.14509805, 0, 1)
+emission_energy_multiplier = 2.46
+
+[sub_resource type="SphereMesh" id="SphereMesh_8xold"]
+material = SubResource("StandardMaterial3D_yh5mj")
+radial_segments = 8
+rings = 6
+
+[sub_resource type="Curve" id="Curve_f445i"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.4050179, 1), -1.1349852, -1.1349852, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlb0y"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.31534138, 0.28318435, 0.24462086, 1)
+emission = Color(0.04215037, 0.037045464, 0.03748088, 1)
+emission_energy_multiplier = 2.46
+
+[sub_resource type="SphereMesh" id="SphereMesh_aayv4"]
+material = SubResource("StandardMaterial3D_nlb0y")
+radial_segments = 8
+rings = 6
+
+[sub_resource type="Gradient" id="Gradient_uhy15"]
+colors = PackedColorArray(0.30323282, 0.30323282, 0.30323282, 1, 1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obyia"]
+albedo_color = Color(1, 0.29803923, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.29803923, 0, 1)
+emission_energy_multiplier = 6.82
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8xold"]
+material = SubResource("StandardMaterial3D_obyia")
+top_radius = 0.1
+bottom_radius = 0.0
+height = 1.0
+
+[node name="Node3D" type="Node3D" unique_id=1364001622]
+script = ExtResource("1_aayv4")
+
+[node name="explosion" type="CPUParticles3D" parent="." unique_id=1139211449]
+emitting = false
+amount = 30
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_8xold")
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 3, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 2.0
+scale_amount_curve = SubResource("Curve_f445i")
+
+[node name="smoke" type="CPUParticles3D" parent="." unique_id=1090350895]
+emitting = false
+amount = 20
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_aayv4")
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 0, 0)
+spread = 180.0
+gravity = Vector3(0, 1, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 2.0
+scale_amount_curve = SubResource("Curve_f445i")
+color_ramp = SubResource("Gradient_uhy15")
+
+[node name="debris" type="CPUParticles3D" parent="." unique_id=1998706700]
+emitting = false
+amount = 20
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("CylinderMesh_8xold")
+particle_flag_align_y = true
+direction = Vector3(0, 3, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 6.0
+linear_accel_min = 4.0
+linear_accel_max = 30.0
+scale_amount_curve = SubResource("Curve_f445i")
+
+[connection signal="finished" from="explosion" to="." method="_on_explosion_finished"]
+[connection signal="finished" from="smoke" to="." method="_on_smoke_finished"]
+[connection signal="finished" from="debris" to="." method="_on_debris_finished"]

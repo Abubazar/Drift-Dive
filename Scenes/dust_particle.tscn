@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bjvqve0l728l0"]
 
 [sub_resource type="Gradient" id="Gradient_eab8t"]
-colors = PackedColorArray(0.8862616, 0.88626146, 0.8862615, 1, 1, 1, 1, 0)
+colors = PackedColorArray(0.58909595, 0.58909553, 0.5890954, 1, 0.28, 0.28, 0.28, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ik584"]
 gradient = SubResource("Gradient_eab8t")
@@ -19,30 +19,32 @@ billboard_keep_scale = true
 particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
+grow_amount = 4.522
 
 [sub_resource type="QuadMesh" id="QuadMesh_8xold"]
 material = SubResource("StandardMaterial3D_obyia")
+size = Vector2(0.8, 0.8)
 
 [sub_resource type="Curve" id="Curve_uhy15"]
-_data = [Vector2(0.21212122, 0.3370787), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
+_data = [Vector2(0, 1), 0.0, -0.71331704, 0, 1, Vector2(0.6200717, 0.5576923), 0.0, 0.0, 0, 0, Vector2(0.8100358, 0.5576923), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.9357762, 0.0, 1, 0]
+point_count = 4
 
-[sub_resource type="Gradient" id="Gradient_fcb64"]
-colors = PackedColorArray(0.5211406, 0.5211406, 0.5211405, 1, 1, 1, 1, 0)
+[sub_resource type="Gradient" id="Gradient_u28tq"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="dust" type="CPUParticles3D" unique_id=213132537]
 emitting = false
-amount = 20
+amount = 80
 mesh = SubResource("QuadMesh_8xold")
 emission_shape = 1
 emission_sphere_radius = 0.2
 direction = Vector3(1, 1, 0)
 spread = 25.0
-gravity = Vector3(0, 1, 1)
+gravity = Vector3(0, 1, 0)
 damping_min = 0.5
 damping_max = 1.0
 angle_max = 360.0
 scale_amount_min = 0.6
 scale_amount_max = 1.2
 scale_amount_curve = SubResource("Curve_uhy15")
-color_ramp = SubResource("Gradient_fcb64")
+color_ramp = SubResource("Gradient_u28tq")
