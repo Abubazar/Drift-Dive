@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bjvqve0l728l0"]
 
 [sub_resource type="Gradient" id="Gradient_eab8t"]
-colors = PackedColorArray(0.58909595, 0.58909553, 0.5890954, 1, 0.28, 0.28, 0.28, 0)
+colors = PackedColorArray(0.7204674, 0.72046757, 0.7204672, 1, 0.7121294, 0.7121294, 0.71212924, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ik584"]
 gradient = SubResource("Gradient_eab8t")
@@ -33,8 +33,7 @@ point_count = 4
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="dust" type="CPUParticles3D" unique_id=213132537]
-emitting = false
-amount = 80
+amount = 60
 mesh = SubResource("QuadMesh_8xold")
 emission_shape = 1
 emission_sphere_radius = 0.2

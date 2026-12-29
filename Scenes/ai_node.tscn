@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c2if2f1kpei83"]
+
+[ext_resource type="Script" uid="uid://bnauw42n6i8dh" path="res://Scripts/ai_node.gd" id="1_t3wn1"]
+
+[node name="AI_node" type="Node" unique_id=2133122049 node_paths=PackedStringArray("path")]
+script = ExtResource("1_t3wn1")
+path = NodePath("")
+move = true
+intelligence = 1.0
+max_lane = 1.0

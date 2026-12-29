@@ -30,11 +30,12 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/road-generator/plugin.cfg")
+enabled=PackedStringArray("res://addons/blender_path3d_import/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/road-generator/plugin.cfg")
 
 [global_group]
 
 kart=""
+ground=""
 
 [input]
 

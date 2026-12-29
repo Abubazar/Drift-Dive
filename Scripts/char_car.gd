@@ -12,14 +12,17 @@ const LAND_MINE = preload("uid://btvjl37crarx2")
 @export var TURNSPEED := 1.8
 @export var TURN_ACCELERATION := 6.0
 @export var TURN_FRICTION := 12.0
+@export var UPSIDE_THRESHOLD := 1.0
 
 var power_up = 0
-
+var just_recovered = false
+var reco_counter = 0.0
+var reco_shape = 0.0
 var can_move = true
 
 var left_right = 0
 var up_down = 0
-var use_power = 0
+var use_power = false
 
 @export var FLW: Node3D
 @export var FRW: Node3D
@@ -34,11 +37,12 @@ var use_power = 0
 @onready var dust_left: CPUParticles3D = $"particles/dust-left"
 @onready var dust_right: CPUParticles3D = $"particles/dust-right"
 @onready var ground: RayCast3D = $ground
+@onready var top: RayCast3D = $top
 @onready var power_popup: Marker3D = $power_popup
 @onready var mesh: MeshInstance3D = $mesh
 
 var blur_intensity = 1
-
+var upside_count = 0.0
 var speeding = false
 
 @onready var horizontal = Vector3.ZERO
@@ -47,6 +51,30 @@ var turn_velocity := 0.0
 
 func _ready() -> void:
 	power_popup.hide()
+
+func _process(delta: float) -> void:
+	if top.is_colliding() and top.get_collider().is_in_group("ground"):
+		upside_count+=delta
+	else:
+		upside_count = 0.0
+	if upside_count >=UPSIDE_THRESHOLD:
+		rotation.z = 0
+		freeze = true
+		freeze = false
+		upside_count = 0.0
+		
+	if just_recovered:
+		if reco_counter < 8:
+			if reco_shape >= 0.1:
+				reco_counter += 1
+				reco_shape = 0
+				mesh.visible = not mesh.visible
+			reco_shape+=delta
+		else:
+			reco_counter = 0
+			just_recovered = false
+			mesh.show()
+
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if not can_move:
@@ -104,7 +132,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 			return
 		
 		#SPEED POWER
-		if power_up == 3 and throttle:
+		if power_up == 3 and throttle and not speeding:
 			var old_speed = SPEED
 			var old_accel = ACCELERATION
 			SPEED = 45
@@ -114,11 +142,12 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 			power_popup.hide()
 			if cam_holder:
 				var tween = create_tween()
-				tween.tween_property(cam_holder.get_node("camera/pre/shade"),"material:shader_parameter/intensity",4,1)
+				tween.tween_property(cam_holder.get_node("camera/pre/shade"),"material:shader_parameter/intensity",2.5,1)
 			
 			await get_tree().create_timer(5.5).timeout
-			var tween2 = create_tween()
-			tween2.tween_property(cam_holder.get_node("camera/pre/shade"),"material:shader_parameter/intensity",0,1)
+			if cam_holder:
+				var tween2 = create_tween()
+				tween2.tween_property(cam_holder.get_node("camera/pre/shade"),"material:shader_parameter/intensity",0,1)
 			SPEED = old_speed
 			ACCELERATION = old_accel
 			speeding = false
@@ -127,36 +156,41 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		if power_up == 2:
 			var missile = MISSILE.instantiate()
 			get_tree().current_scene.add_child(missile)
-			missile.global_position = global_position
-			missile.global_rotation = global_rotation
+			missile.position = position
+			missile.rotation = rotation
 			missile.position.y+=0.4
 			missile.sender = self
 			power_up = 0
 			power_popup.hide()
 			
+		#LAND MINE
 		if power_up == 1 and ground.is_colliding():
 			var mine = LAND_MINE.instantiate()
-			get_tree().current_scene.add_child(mine)
-			mine.global_position = global_position
+			mine.position = position
+			mine.rotation = rotation
 			mine.parent = self
+			get_tree().current_scene.add_child(mine)
 			power_up = 0
 			power_popup.hide()
 
 func get_power_up():
-	if cam_holder: power_popup.show()
+	power_popup.show()
 	power_popup.pick_a_power = true
 
 func explode():
 	dust_left.emitting = false
 	dust_right.emitting = false
 	var expl = EXPLOSION.instantiate()
-	expl.global_position = global_position
+	expl.position = position
 	get_tree().current_scene.add_child(expl)
 	expl.parent = self
+	collision_mask = 0
+	collision_layer = 0
 	freeze = true
 	can_move = false
 	await get_tree().create_timer(0.1).timeout
 	mesh.hide()
+	just_recovered = false
 
 func finish_explode():
 	await get_tree().create_timer(2).timeout
@@ -164,4 +198,7 @@ func finish_explode():
 	dust_left.emitting = false
 	dust_right.emitting = false
 	can_move = true
+	collision_mask = 3
+	collision_layer = 3
 	freeze = false
+	just_recovered = true

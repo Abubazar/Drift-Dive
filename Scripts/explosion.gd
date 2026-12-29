@@ -11,7 +11,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if parti_count == get_child_count() :
 		queue_free()
-		parent.finish_explode()
+		if parent: parent.finish_explode()
 
 
 
