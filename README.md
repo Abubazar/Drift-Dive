@@ -13,3 +13,6 @@ I settled for a grid map created by Kenny Assets. Fast forward and I also got sk
 
 Assets used in this project:
 [Kenny Assets](https://kenney.nl/assets)
+
+
+To play the game, head over to: [Drift Dive](https://abubazar.itch.io/drift-dive)
