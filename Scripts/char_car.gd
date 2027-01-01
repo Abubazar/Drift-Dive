@@ -5,7 +5,9 @@ const EXPLOSION = preload("uid://ckkwb2lok1mjg")
 const MISSILE = preload("uid://ycw52ovcd6px")
 const LAND_MINE = preload("uid://btvjl37crarx2")
 
-@export var SPEED := 32.0
+var KART: int = 1
+
+@export var SPEED := 22.0
 @export var FRICTION := 5.0
 @export var SIDE_FRICTION := 60.0
 @export var ACCELERATION := 30.0
@@ -39,7 +41,7 @@ var use_power = false
 @onready var ground: RayCast3D = $ground
 @onready var top: RayCast3D = $top
 @onready var power_popup: Marker3D = $power_popup
-@onready var mesh: MeshInstance3D = $mesh
+@onready var mesh: Node3D = $mesh
 
 var blur_intensity = 1
 var upside_count = 0.0
@@ -51,15 +53,21 @@ var turn_velocity := 0.0
 
 func _ready() -> void:
 	power_popup.hide()
+	for body in mesh.get_node("body").get_children():
+		var kart_int = "kart"+str(KART)
+		if body.name == kart_int:
+			body.show()
+		else:
+			body.hide()
 
 func _process(delta: float) -> void:
-	if top.is_colliding() and top.get_collider().is_in_group("ground"):
+	if top.is_colliding():
 		upside_count+=delta
 	else:
 		upside_count = 0.0
 	if upside_count >=UPSIDE_THRESHOLD:
-		rotation.z = 0
 		freeze = true
+		rotation.z = 0
 		freeze = false
 		upside_count = 0.0
 		
@@ -135,8 +143,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		if power_up == 3 and throttle and not speeding:
 			var old_speed = SPEED
 			var old_accel = ACCELERATION
-			SPEED = 45
-			ACCELERATION = 60
+			SPEED = 30
+			ACCELERATION = 35
 			power_up = 0
 			speeding = true
 			power_popup.hide()
@@ -151,6 +159,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 			SPEED = old_speed
 			ACCELERATION = old_accel
 			speeding = false
+			return
 			
 		#MISSILE
 		if power_up == 2:
@@ -176,6 +185,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 func get_power_up():
 	power_popup.show()
 	power_popup.pick_a_power = true
+	power_up = 0
 
 func explode():
 	dust_left.emitting = false
@@ -202,3 +212,7 @@ func finish_explode():
 	collision_layer = 3
 	freeze = false
 	just_recovered = true
+
+
+func finish_line():
+	pass

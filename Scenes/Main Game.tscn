@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dckco62t3tcdv"]
+
+[ext_resource type="Script" uid="uid://pa6sgmqmk3cr" path="res://Scripts/race.gd" id="1_y4wcj"]
+[ext_resource type="Texture2D" uid="uid://cbxeaonav4dar" path="res://2d assets/skybox-morning.png" id="2_5y7al"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1x85s"]
+panorama = ExtResource("2_5y7al")
+
+[sub_resource type="Sky" id="Sky_73eik"]
+sky_material = SubResource("PanoramaSkyMaterial_1x85s")
+
+[sub_resource type="Environment" id="Environment_v7t23"]
+background_mode = 2
+sky = SubResource("Sky_73eik")
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 1.37
+glow_bloom = 0.18
+
+[node name="Race" type="Node3D" unique_id=2101486690]
+script = ExtResource("1_y4wcj")
+sky_view = 3
+players = 4
+map = 1
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=668027359]
+environment = SubResource("Environment_v7t23")
+
+[node name="light" type="DirectionalLight3D" parent="." unique_id=1201609265]
+transform = Transform3D(0.14262897, -0.9495062, -0.27945477, 0, -0.28234136, 0.95931405, -0.98977625, -0.13682596, -0.040270057, 0, 0, 0)
+shadow_enabled = true
+sky_mode = 1

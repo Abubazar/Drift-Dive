@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://bpaovjb2eka2t"]
+
+[ext_resource type="FontFile" uid="uid://cmvcyrlk2pa2p" path="res://MotionControl-Bold.otf" id="1_vyyfp"]
+
+[resource]
+default_font = ExtResource("1_vyyfp")
+default_font_size = 90
+Label/font_sizes/font_size = 200
+Label/fonts/font = ExtResource("1_vyyfp")

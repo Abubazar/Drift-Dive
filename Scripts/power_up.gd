@@ -7,7 +7,7 @@ var gotten = false
 
 func _physics_process(delta: float) -> void:
 	for body in get_overlapping_bodies():
-		if body.is_in_group("kart") and not gotten:
+		if body.is_in_group("kart") and not gotten and not body.power_popup.pick_a_power:
 			particles.emitting = true
 			coll.hide()
 			gotten = true

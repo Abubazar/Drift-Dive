@@ -1,48 +1,50 @@
 extends Node
 
-const MINE := 1
-const MISSILE := 2
-const BOOST := 3
+const MINE = 1
+const MISSILE = 2
+const BOOST = 3
 
 @onready var car: RigidBody3D = $".."
 
 @export var path: Path3D
-@export var loop := true
-@export var move := false
-@export var laps := 3
+@export var loop = true
+@export var move = false
+@export var laps = 3
 
 @export_group("Intelligence")
-@export_range(0.0, 1.0) var intelligence := 0.5
-@export_range(0.0, 0.3) var variation := 0.1
+@export_range(0.0, 1.0) var intelligence = 1.0
 
 @export_group("Road")
-@export var max_lane := 4.0
-@export var steer_deadzone := 0.08
-@export var reverse_margin := 8.0
+@export var max_lane = 4.0
+@export var steer_deadzone = 0.08
+@export var reverse_margin = 8.0
 
-var reaction := 0.2
-var straight_speed := 32.0
-var corner_speed := 14.0
-var corner_look_ahead := 20.0
-var wobble := 1.0
-var power_delay := 1.5
 
-var front_ray := RayCast3D.new()
-var left_ray := RayCast3D.new()
-var right_ray := RayCast3D.new()
-var missile_ray := RayCast3D.new()
-var rear_ray := RayCast3D.new()
+var variation = randf_range(0.0,0.3)
+var reaction = 0.2
+var straight_speed = 22.0
+var corner_speed = 14.0
+var corner_look_ahead = 15.0
+var wobble = 1.0
+var power_delay = 1.5
+
+var front_ray = RayCast3D.new()
+var left_ray = RayCast3D.new()
+var right_ray = RayCast3D.new()
+var missile_ray = RayCast3D.new()
+var rear_ray = RayCast3D.new()
 
 var progress := 0.0
-var travelled := 0.0
-var laps_done := 0
-var finished := false
+var travelled = 0.0
+var laps_done = 0
+var position = 3
+var finished = false
 
 var lane := 0.0
-var think_time := 0.0
-var stuck_time := 0.0
-var reverse_time := 0.0
-var power_time := 0.0
+var think_time = 0.0
+var stuck_time = 0.0
+var reverse_time = 0.0
+var power_time = 0.0
 var preferred_lane := 0.0
 
 
@@ -103,10 +105,10 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_progress() -> void:
-	var length := path.curve.get_baked_length()
-	var car_pos := path.to_local(car.global_position)
-	var best_step := 0.0
-	var best_dist := INF
+	var length = path.curve.get_baked_length()
+	var car_pos = path.to_local(car.global_position)
+	var best_step = 0.0
+	var best_dist = INF
 
 	for i in 16:
 		var offset := progress + i
@@ -119,12 +121,6 @@ func _update_progress() -> void:
 	progress += best_step
 	progress = wrapf(progress, 0.0, length) if loop else minf(progress, length)
 	travelled += best_step
-
-	if loop:
-		laps_done = int(travelled / length)
-		finished = laps_done >= laps
-	else:
-		finished = progress >= length - 1.0
 
 
 func _think() -> void:
